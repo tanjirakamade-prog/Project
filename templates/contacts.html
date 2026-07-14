@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты — Manas Travel{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="font-family: 'Inter', sans-serif;">
+    <h1 class="fw-bold mb-4">Наши контакты</h1>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm p-4 bg-white">
+                <p class="mb-2"><strong>📍 Адрес:</strong> г. Бишкек, ул. Название 123</p>
+                <p class="mb-2"><strong>📞 Телефон:</strong> +996 (555) 00-11-22</p>
+                <p class="mb-2"><strong>💬 WhatsApp:</strong> +996 (777) 00-11-22</p>
+                <p class="mb-2"><strong>✉️ Email:</strong> info@manastravel.com</p>
+                <p class="mb-0"><strong>⏰ График работы:</strong> Пн-Пт: 09:00 - 18:00, Сб: 10:00 - 15:00</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="ratio ratio-16x9 rounded shadow-sm overflow-hidden bg-secondary text-white d-flex align-items-center justify-content-center">
+                <span>[Место для интерактивной карты]</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

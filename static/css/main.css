@@ -1,0 +1,98 @@
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    background-color: #000;
+}
+
+.banner .slider {
+    position: absolute;
+    width: 300px;  
+    height: 380px; 
+    top: 10%;      
+    left: calc(50% - 150px); 
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(-12deg) rotateY(0deg); 
+    animation: autoRun 25s linear infinite; 
+    z-index: 2;
+}
+
+@keyframes autoRun {
+    from {
+        transform: perspective(1200px) rotateX(-12deg) rotateY(0deg);
+    }
+    to {
+        transform: perspective(1200px) rotateX(-12deg) rotateY(360deg);
+    }
+}
+
+.banner .slider .item {
+    position: absolute;
+    inset: 0 0 0 0;
+    transform: 
+        rotateY(calc((var(--position) - 1) * (360deg / var(--quantity)))) 
+        translateZ(450px);
+}
+
+.banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); 
+}
+
+
+.banner .content {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff;
+    z-index: 3;
+    width: 100%;
+}
+
+.banner .content h1 {
+    font-size: 6rem; 
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6); 
+}
+
+.search-section {
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+.search-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 30px;
+}
+
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: bold;
+}

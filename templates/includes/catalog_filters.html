@@ -1,0 +1,40 @@
+<div class="card shadow-sm border-0 p-4">
+    <h5 class="fw-bold mb-4">Фильтры</h5>
+    <form method="GET" action="{% url 'catalog' %}">
+        
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">Страна</label>
+            <input type="text" name="country" class="form-control" placeholder="Например: Турция" value="{{ country_query|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">Дата вылета от</label>
+            <input type="date" name="date" class="form-control" value="{{ date_query|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">Макс. цена ($)</label>
+            <input type="number" name="max_price" class="form-control" placeholder="До..." value="{{ max_price_query|default:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">Тип тура</label>
+            <select name="tour_type" class="form-select">
+                <option value="">Все типы</option>
+                {% for code, name in tour_types %}
+                    <option value="{{ code }}" {% if tour_type_query == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label text-muted small fw-bold">Длительность (ночей)</label>
+            <input type="number" name="duration" class="form-control" placeholder="7" value="{{ duration_query|default:'' }}">
+        </div>
+
+        <input type="hidden" name="sort" value="{{ sort_query }}">
+
+        <button type="submit" class="btn btn-primary w-100 mb-2">Применить</button>
+        <a href="{% url 'catalog' %}" class="btn btn-outline-secondary w-100 btn-sm">Сбросить</a>
+    </form>
+</div>

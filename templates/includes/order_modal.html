@@ -1,0 +1,52 @@
+<div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold">Заявка на подбор тура</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-shadow="none" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="POST" action="{% url 'create_order' %}">
+        {% csrf_token %}
+        <div class="modal-body p-4" style="font-size: 14px;">
+          
+          {% if tour %}
+            <input type="hidden" name="tour_id" value="{{ tour.id }}">
+            <div class="alert alert-info mb-3">Вы выбираете тур: <strong>{{ tour.title }}</strong></div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label fw-bold text-muted">Ваше имя</label>
+            <input type="text" name="name" class="form-control" placeholder="Иван" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold text-muted">Телефон</label>
+              <input type="tel" name="phone" class="form-control" placeholder="+996..." required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold text-muted">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="example@mail.com" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold text-muted">Количество туристов</label>
+              <input type="number" name="tourists_count" class="form-control" min="1" value="1" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold text-muted">Предпочтительная дата</label>
+              <input type="date" name="preferred_date" class="form-control" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label fw-bold text-muted">Комментарий</label>
+            <textarea name="comment" class="form-control" rows="3" placeholder="Укажите пожелания по отелю, питанию..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-0 p-4 pt-0">
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill shadow-sm">Отправить заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
